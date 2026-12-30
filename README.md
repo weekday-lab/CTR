@@ -1,6 +1,6 @@
 # Amazon Books 推荐算法复现：DIN / MMoE
 
-项目路径（A 机）：`/data2/xulianming/amazon_books_rec/`
+项目路径（A 机）：`/data/amazon_books_rec/`
 
 ## 数据集
 - **Amazon Reviews 2018 — Books v1.00**（官方数据集，约 20M 条评论，6.7GB TSV）
@@ -25,9 +25,9 @@
 A 机双卡 L20，bf16 autocast，AdamW + cosine warmup，无条件写 `last`（含完整优化器状态），周期档 model-only。
 
 ```bash
-cd /data2/xulianming/amazon_books_rec/code
-PY=/home/ubuntu/miniconda3/envs/qwen3/bin/python
-TORCHRUN=/home/ubuntu/miniconda3/envs/qwen3/bin/torchrun
+cd /data/amazon_books_rec/code
+PY=/home/envs/qwen3/bin/python
+TORCHRUN=/home/envs/qwen3/bin/torchrun
 
 # 1. 数据构建
 $PY build_data.py --raw ../data/raw/amazon_reviews_us_Books_v1_00.tsv --out ../data/processed
